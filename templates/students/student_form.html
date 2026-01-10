@@ -1,6 +1,44 @@
-<h1>{% if form.instance.pk %}Edit{% else %}Create{% endif %} Student</h1>
-<form method="post">
+{% extends "_base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+  <h1 class="text-4xl font-bold text-gray-800 pb-5">
+    {% if form.instance.pk %}
+      Edit
+    {% else %}
+      Create
+    {% endif %}
+    Student
+  </h1>
+  <form class="shadow-md rounded bg-gray-50 px-8 pt-6 pb-8 mb-4" method="post">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">{% if form.instance.pk %}Save Changes{% else %}Create Student{% endif %}</button>
-</form>
+    {% for field in form %}
+      <div class="mb-4">
+        <label class="block text-lg font-md text-gray-700 mb-1">
+          {{ field.label }}
+        </label>
+
+        <div class="bg-white border-gray-200 border-2 border-solid rounded">
+          {{ field }}
+        </div>
+
+        {% if field.help_text %}
+          <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
+        {% endif %}
+
+        {% for error in field.errors %}
+          <p class="text-sm text-red-600 mt-1">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="rounded-lg bg-indigo-500 px-3 py-3 mt-4 text-lg font-semibold text-indigo-50 hover:bg-indigo-600 transition">
+      {% if form.instance.pk %}
+        Save Changes
+      {% else %}
+        Create Student
+      {% endif %}
+    </button>
+  </form>
+</div>
+{% endblock content %}

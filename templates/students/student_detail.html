@@ -1,5 +1,27 @@
-<h1>{{ student.name }}</h1>
-<p>Age: {{ student.age }}</p>
-<p>Email: {{ student.email }}</p>
-<a href="{% url 'student_update' pk=student.pk %}">Edit</a>
-<a href="{% url 'student_delete' pk=student.pk %}">Delete</a>
+{% extends '_base.html' %}
+
+{% block title %}
+  <title>Student Details</title>
+{% endblock title %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-6 py-10">
+  <h1 class="text-4xl font-bold text-gray-800 mb-4" >{{ student.name }}</h1>
+  <p class="text-xl">Age: {{ student.age }}</p>
+  <p class="text-xl">Email: {{ student.email }}</p>
+  <div class="flex gap-4 text-xl mt-4">
+    <a
+      href="{% url 'student_update' pk=student.pk %}"
+      class="text-yellow-600 hover:text-yellow-700"
+    >
+      Edit
+    </a>
+    <a
+        href="{% url 'student_delete' pk=student.pk %}"
+        class="text-red-600 hover:text-red-700"
+    >
+      Delete
+    </a>
+  </div>
+</div>
+{% endblock content %}

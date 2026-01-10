@@ -1,72 +1,72 @@
-{% load static %}
-<link
-      rel="stylesheet"
-      href="{% static 'css/output.css' %}"
-      type="text/css"
-    />
-<div class="max-w-3xl mx-auto px-6 py-10">
-    <!-- Header -->
+{% extends '_base.html' %}
+
+{% block title %}
+  <title>Student List</title>
+{% endblock title %}
+
+{% block content %}
+  <div class="max-w-3xl mx-auto px-6 py-10">
     <div class="flex items-center justify-between mb-10">
-        <h1 class="text-3xl font-bold text-gray-800">Student List</h1>
-        <a
-            href="{% url 'student_create' %}"
-            class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition"
-        >
-            + Add New Student
-        </a>
+      <h1 class="text-4xl font-bold text-gray-800">Student List</h1>
+      <a
+          href="{% url 'student_create' %}"
+          class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-indigo-50 hover:bg-indigo-600 transition"
+      >
+        Add New Student
+      </a>
     </div>
 
     <!-- Table -->
     <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-sm">
-        <table class="min-w-full divide-y divide-gray-200 bg-white">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
-                        Name
-                    </th>
-                    <th class="px-6 py-3 text-right text-sm font-semibold text-gray-700">
-                        Actions
-                    </th>
-                </tr>
-            </thead>
+      <table class="min-w-full divide-y divide-gray-200 bg-white">
+        <thead class="bg-gray-100">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">
+            Name
+          </th>
+          <th class="px-6 py-3 text-right text-sm font-semibold text-gray-700">
+            Actions
+          </th>
+        </tr>
+        </thead>
 
-            <tbody class="divide-y divide-gray-200">
-                {% for student in students %}
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4">
-                            <a
-                                href="{% url 'student_detail' pk=student.pk %}"
-                                class="font-medium text-gray-800 hover:text-blue-600"
-                            >
-                                {{ student.name }}
-                            </a>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <div class="flex justify-end gap-4 text-sm">
-                                <a
-                                    href="{% url 'student_update' pk=student.pk %}"
-                                    class="text-yellow-600 hover:text-yellow-700"
-                                >
-                                    Edit
-                                </a>
-                                <a
-                                    href="{% url 'student_delete' pk=student.pk %}"
-                                    class="text-red-600 hover:text-red-700"
-                                >
-                                    Delete
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="2" class="px-6 py-6 text-center text-gray-500">
-                            No students found.
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <tbody class="divide-y divide-gray-200">
+        {% for student in students %}
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4">
+              <a
+                  href="{% url 'student_detail' pk=student.pk %}"
+                  class="font-medium text-gray-800 hover:text-indigo-600"
+              >
+                {{ student.name }}
+              </a>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <div class="flex justify-end gap-4 text-sm">
+                <a
+                    href="{% url 'student_update' pk=student.pk %}"
+                    class="text-yellow-600 hover:text-yellow-700"
+                >
+                  Edit
+                </a>
+                <a
+                    href="{% url 'student_delete' pk=student.pk %}"
+                    class="text-red-600 hover:text-red-700"
+                >
+                  Delete
+                </a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="2" class="px-6 py-6 text-center text-gray-500">
+              No students found.
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
     </div>
-</div>
-
+  </div>
+{% endblock content %}
