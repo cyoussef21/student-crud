@@ -4,4 +4,4 @@ from .models import Student
 class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
-        fields = ['name', 'age', 'email']
+        fields = ['name', 'email', 'grade', 'major', 'GPA']

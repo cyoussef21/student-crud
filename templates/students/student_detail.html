@@ -7,8 +7,10 @@
 {% block content %}
 <div class="max-w-3xl mx-auto px-6 py-10">
   <h1 class="text-4xl font-bold text-gray-800 mb-4" >{{ student.name }}</h1>
-  <p class="text-xl">Age: {{ student.age }}</p>
   <p class="text-xl">Email: {{ student.email }}</p>
+  <p class="text-xl">Grade: {{ student.grader }}</p>
+  <p class="text-xl">Major: {{ student.major }}</p>
+  <p class="text-xl">GPA: {{student.GPA }}</p>
   <div class="flex gap-4 text-xl mt-4">
     <a
       href="{% url 'student_update' pk=student.pk %}"
