@@ -1,15 +1,22 @@
 {% extends "_base.html" %}
 
+{% block title %}
+  <title>{{ title }}</title>
+{% endblock title %}
+
 {% block content %}
-<div class="max-w-3xl mx-auto py-10">
-  <h1 class="text-4xl font-bold text-gray-800 pb-5">
-    {% if form.instance.pk %}
-      Edit
-    {% else %}
-      Create
-    {% endif %}
-    Student
-  </h1>
+<div class="max-w-3xl mx-auto px-6 py-10">
+
+  <div class="flex items-center justify-between mb-10">
+    <h1 class="text-4xl font-bold text-gray-800">{{ title }}</h1>
+    <a
+      href="{% url 'student_list' %}"
+      class="rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 px-4 py-2 transition"
+    >
+      Cancel
+    </a>
+  </div>
+
   <form class="shadow-md rounded bg-gray-50 px-8 pt-6 pb-8 mb-4" method="post">
     {% csrf_token %}
     {% for field in form %}

@@ -6,11 +6,27 @@
 
 {% block content %}
 <div class="max-w-3xl mx-auto px-6 py-10">
-  <h1 class="text-4xl font-bold text-gray-800 mb-4" >{{ student.name }}</h1>
-  <p class="text-xl">Email: {{ student.email }}</p>
-  <p class="text-xl">Grade: {{ student.grader }}</p>
-  <p class="text-xl">Major: {{ student.major }}</p>
-  <p class="text-xl">GPA: {{student.GPA }}</p>
+  <div class="flex items-center justify-between mb-10">
+    <h1 class="text-4xl font-bold text-gray-800" >{{ student.name }}</h1>
+    <a
+      href="{% url 'student_list' %}"
+      class="rounded-lg text-sm font-semibold text-indigo-50 bg-indigo-500 hover:bg-indigo-600 px-4 py-2 transition"
+    >
+      Home
+    </a>
+  </div>
+
+  <ul class="shadow-md rounded bg-gray-50 mb-10">
+    <li class="flex items-center justify-between p-4">
+      <div>
+        <div class="text-xl p-4">Email: {{ student.email }}</div>
+        <div class="text-xl p-4">Grade: {{ student.grade }}</div>
+        <div class="text-xl p-4">Major: {{ student.major }}</div>
+        <div class="text-xl p-4">GPA: {{student.GPA }}</div>
+      </div>
+    </li>
+  </ul>
+
   <div class="flex gap-4 text-xl mt-4">
     <a
       href="{% url 'student_update' pk=student.pk %}"

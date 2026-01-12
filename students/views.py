@@ -17,7 +17,7 @@ def student_create(request):
             return redirect('student_list')
     else:
         form = StudentForm()
-    return render(request, 'students/student_form.html', {'form': form})
+    return render(request, 'students/student_form.html', {'form': form, "title": "Create Student"})
 
 # View details of a single student
 def student_detail(request, pk):
@@ -34,7 +34,7 @@ def student_update(request, pk):
             return redirect('student_detail', pk=student.pk)
     else:
         form = StudentForm(instance=student)
-    return render(request, 'students/student_form.html', {'form': form})
+    return render(request, 'students/student_form.html', {'form': form, "title": "Edit Student"})
 
 # Delete an existing student
 def student_delete(request, pk):
